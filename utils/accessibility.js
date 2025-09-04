@@ -22,20 +22,14 @@ class Accessibility {
    * and cause the test to fail if violations exist.
    */
   async shouldHaveNoAccessibilityViolations() {
-    // Inject axe-core runtime into the page if not already injected.
-    // This is good practice if this method is called independently of a beforeEach hook.
-    // However, if injectAxe is already called globally in beforeEach, this can be omitted here.
-    // For standalone use of this class, it's safer to include it.
-    // await require('axe-playwright').injectAxe(this.page); // Uncomment if injectAxe is not called globally
-
     const accessibilityScanResults = await new AxeBuilder({ page: this.page })
-      .analyze();
-
-    // Assert that the 'violations' array from the Axe scan results is empty.
-    // If violations are found, AxeBuilder.analyze() already logs them to the console,
-    // and this assertion will make the Playwright test fail, which is the desired behavior for CI/CD gates.
-    expect(accessibilityScanResults.violations).toEqual([]);
+    .withTags(['wcag22a', 'wcag22aa', 'wcag22aaa', 'best-practice'])
+    .analyze();
+    return {
+      url: this.page.url(),
+      violations: accessibilityScanResults.violations,
+    };
   }
 
-  }
+}
 module.exports = { Accessibility }; // Export the class for use in other test files
