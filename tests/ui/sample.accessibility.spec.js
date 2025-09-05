@@ -14,8 +14,15 @@ const test = a11ytest.extend({
 
 let allViolations = [];
 
+const reportDir = path.resolve(process.cwd(), 'accessibility-report');
+
+if (!fs.existsSync(reportDir)) {
+  fs.mkdirSync(reportDir, { recursive: true });
+}
+
 const reportPathJson = path.resolve(process.cwd(), 'accessibility-report/a11y-report.json');
 const reportPathHtml = path.resolve(process.cwd(), 'accessibility-report/a11y-report.html');
+
 
 test.afterAll(async () => {
   const reportGeneratedAt = new Date().toISOString();
